@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Real Estate Price Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23e3f2fd;stop-opacity:1" /><stop offset="100%" style="stop-color:%23bbdefb;stop-opacity:1" /></linearGradient></defs><rect width="1200" height="800" fill="url(%23sky)"/><g opacity="0.8"><rect x="50" y="300" width="80" height="400" fill="%23424242" rx="2"/><rect x="150" y="250" width="100" height="450" fill="%23616161" rx="2"/><rect x="270" y="200" width="90" height="500" fill="%23424242" rx="2"/><rect x="380" y="180" width="120" height="520" fill="%23757575" rx="2"/><rect x="520" y="220" width="85" height="480" fill="%23424242" rx="2"/><rect x="625" y="160" width="110" height="540" fill="%23616161" rx="2"/><rect x="755" y="190" width="95" height="510" fill="%23424242" rx="2"/><rect x="870" y="140" width="130" height="560" fill="%23757575" rx="2"/><rect x="1020" y="200" width="100" height="500" fill="%23424242" rx="2"/><rect x="1140" y="250" width="80" height="450" fill="%23616161" rx="2"/></g><g opacity="0.6"><circle cx="200" cy="100" r="40" fill="%23fff9c4"/><path d="M180,120 Q200,100 220,120" stroke="%23fff9c4" stroke-width="2" fill="none"/></g><text x="600" y="50" text-anchor="middle" fill="%23333" font-size="20" font-weight="bold" opacity="0.7">Delhi NCR • Gurgaon • Meerut</text><g opacity="0.4"><rect x="100" y="650" width="1000" height="50" fill="%2366bb6a" rx="25"/><rect x="200" y="680" width="800" height="20" fill="%234caf50" rx="10"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            padding: 35px;
+            max-width: 850px;
+            margin: 0 auto;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #2c5aa0;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #2c5aa0;
+            font-size: 2.2em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            font-weight: 400;
+        }
+        
+        .info {
+            background: #f0f7ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 25px;
+            color: #2c5aa0;
+            font-size: 0.95em;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+        
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+            background: white;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #2c5aa0;
+            box-shadow: 0 0 0 2px rgba(44, 90, 160, 0.1);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: #1e3d6f;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8fff8;
+            border: 1px solid #4caf50;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .result h2 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 500;
+        }
+        
+        .price {
+            font-size: 2.5em;
+            color: #1b5e20;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3f3;
+            border: 1px solid #f44336;
+            border-radius: 6px;
+            color: #c62828;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .section-title {
+            color: #2c5aa0;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+        
+        small {
+            color: #666;
+            font-size: 0.85em;
+        }
+        
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .price {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>NCR Real Estate Price Calculator</h1>
+            <p class="subtitle">Professional Property Valuation for Delhi, Meerut & Gurgaon Markets</p>
+        </div>
+        
+        <div class="info">
+            <strong>Property Valuation Tool:</strong> Enter your property specifications below to receive a market-based price estimate using advanced analytics and current market data from Delhi NCR, Meerut, and Gurgaon (Rapid Metro corridor) real estate markets.
+        </div>
+        
+        <form method="POST" action="/predict">
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="city">Market Location</label>
+                    <select id="city" name="city" required>
+                        <option value="">-- Select Market --</option>
+                        <option value="Delhi" {{ 'selected' if input_data and input_data.city == 'Delhi' else '' }}>Delhi NCR (Premium Market)</option>
+                        <option value="Meerut" {{ 'selected' if input_data and input_data.city == 'Meerut' else '' }}>Meerut (Emerging Market)</option>
+                        <option value="Gurgaon" {{ 'selected' if input_data and input_data.city == 'Gurgaon' else '' }}>Gurgaon (Rapid Metro Corridor)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h3 class="section-title">Property Specifications</h3>
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="area">Built-up Area (sq ft)</label>
+                        <input type="number" id="area" name="area" step="1" required 
+                               value="{{ input_data.area if input_data else '' }}" 
+                               placeholder="e.g., 1200">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bedrooms">Bedrooms (BHK)</label>
+                        <input type="number" id="bedrooms" name="bedrooms" step="1" min="1" max="5" required 
+                               value="{{ input_data.bedrooms if input_data else '' }}" 
+                               placeholder="e.g., 3">
+                    </div>
+                </div>
+                
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="bathrooms">Bathrooms</label>
+                        <input type="number" id="bathrooms" name="bathrooms" step="0.5" min="1" max="4" required 
+                               value="{{ input_data.bathrooms if input_data else '' }}" 
+                               placeholder="e.g., 2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Property Age (years)</label>
+                        <input type="number" id="age" name="age" step="1" min="0" max="50" required 
+                               value="{{ input_data.age if input_data else '' }}" 
+                               placeholder="e.g., 5">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="location_score">Location Rating (1-10 scale)</label>
+                    <input type="number" id="location_score" name="location_score" 
+                           min="1" max="10" step="0.1" required 
+                           value="{{ input_data.location_score if input_data else '' }}" 
+                           placeholder="e.g., 7.5">
+                    <small>1 = Remote area, 10 = Prime location</small>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn">Calculate Property Value</button>
+        </form>
+        
+        {% if prediction %}
+        <div class="result">
+            <h2>Estimated Market Value</h2>
+            <div class="price">{{ prediction }}</div>
+            <p style="color: #666; margin-top: 10px; font-size: 0.9em;">*Estimate based on current market analysis</p>
+        </div>
+        {% endif %}
+        
+        {% if error %}
+        <div class="error">
+            <strong>Calculation Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+        
+        <div class="footer">
+            <p>Powered by Advanced Machine Learning | Market Data Analysis</p>
+        </div>
+    </div>
+</body>
+</html>
